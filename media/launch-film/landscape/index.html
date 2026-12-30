@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="id"
+  data-om-signature="off"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","default":"LACAK BUZZER","group":"Brand"},
+    {"id":"siteUrl","type":"string","default":"lacakbuzzer.web.id","group":"Brand"},
+    {"id":"repoUrl","type":"string","default":"github.com/Yogs4R/lacak-buzzer","group":"Brand"},
+    {"id":"credits","type":"string","default":"Ridwan, Dandy, Naufal, Falen","group":"Brand"},
+    {"id":"caveatShort","type":"string","default":"Indikator pola perilaku, bukan bukti koordinasi.","group":"Safety"}
+  ]'>
+<head>
+  <meta charset="utf-8" />
+  <title>Lacak Buzzer — Launch Film (16:9)</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --canvas: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #1a1a1a;
+      --border: #2a2a2a;
+      --ink: #ffffff;
+      --body: #c8c8c8;
+      --muted: #8a8a8a;
+      --grad-start: #e03a1e;
+      --grad-end: #f97316;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --orange: #f97316;
+      --red: #ef4444;
+      --font-main: 'Barlow', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    /* Decorative layers BEFORE content in DOM */
+    #bg-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(960px 600px at 78% 18%, rgba(249, 115, 22, 0.16), transparent 68%),
+        radial-gradient(840px 540px at 20% 85%, rgba(224, 58, 30, 0.12), transparent 68%);
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Frame 0 MUST be visible at t=0 (poster frame) */
+    #s-hook {
+      opacity: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .grad-text {
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ================= SCENE 1: HOOK ================= */
+    .hook-headline-wrap {
+      position: absolute;
+      top: 90px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hook-headline {
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .single-tweet {
+      position: absolute;
+      top: 330px;
+      left: 50%;
+      width: 980px;
+      margin-left: -490px;
+      background: var(--surface);
+      border: 1.5px solid #353535;
+      border-radius: 22px;
+      padding: 42px 48px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 80px rgba(249, 115, 22, 0.12);
+    }
+
+    .tw-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .tw-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 24px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+    }
+
+    .tw-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tw-handle {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tw-body {
+      font-size: 36px;
+      line-height: 1.42;
+      color: #f3f3f3;
+      font-weight: 400;
+    }
+
+    .tw-tag {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .tw-meta {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .hook-burst-text {
+      position: absolute;
+      bottom: 78px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      opacity: 0;
+    }
+
+    /* ================= SCENE 2: RHYTHM SEISMOGRAPH ================= */
+    #s-rhythm {
+      padding: 64px 96px;
+    }
+
+    .rhythm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .rhythm-title {
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin-top: 12px;
+    }
+
+    .acct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 26px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .acct-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .rhythm-stats {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 64px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-tile {
+      background: rgba(20, 20, 20, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      margin-top: 10px;
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    .stat-sub {
+      margin-top: 8px;
+      font-size: 20px;
+      color: var(--body);
+    }
+
+    /* ================= SCENE 3: OPEN FORMULA ================= */
+    #s-formula {
+      padding: 64px 96px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1.24fr 0.76fr;
+      gap: 44px;
+      margin-top: 32px;
+      align-items: stretch;
+    }
+
+    .formula-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .f-row {
+      display: grid;
+      grid-template-columns: 290px 1fr 90px 88px;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .f-name {
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--body);
+    }
+
+    .f-track {
+      height: 16px;
+      background: #0d0d0d;
+      border: 1px solid #262626;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .f-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      border-radius: 8px;
+    }
+
+    .f-weight {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .f-val {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .formula-sum-strip {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 28px;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--body);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .score-panel {
+      background: var(--surface);
+      border: 1.5px solid rgba(249, 115, 22, 0.35);
+      border-radius: 18px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 80px rgba(249, 115, 22, 0.12);
+    }
+
+    .score-big {
+      font-size: 184px;
+      font-weight: 800;
+      line-height: 0.90;
+      letter-spacing: -0.04em;
+      color: var(--orange);
+    }
+
+    .score-band-pill {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      color: var(--orange);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .score-meta-row {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--body);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ================= SCENE 4: ANTI-FALSE-POSITIVE CONTRAST ================= */
+    #s-contrast {
+      padding: 64px 96px;
+    }
+
+    .contrast-bottom {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .reducer-card {
+      background: rgba(20, 20, 20, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .reducer-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.11);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+
+    .reducer-name {
+      font-size: 25px;
+      font-weight: 700;
+      color: #ecfdf5;
+    }
+
+    .reducer-factor {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .low-score-card {
+      background: rgba(20, 20, 20, 0.95);
+      border: 1.5px solid rgba(34, 197, 94, 0.45);
+      border-radius: 18px;
+      padding: 28px 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(34, 197, 94, 0.08);
+    }
+
+    .low-score-num {
+      font-size: 148px;
+      font-weight: 800;
+      line-height: 0.92;
+      color: var(--green);
+    }
+
+    /* ================= SCENE 5: DUAL SURFACE ================= */
+    #s-surface {
+      padding: 80px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .surface-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 46px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .search-mock {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      background: var(--canvas);
+      border: 1.5px solid #333;
+      border-radius: 12px;
+      padding: 22px 26px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--ink);
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      padding: 22px 34px;
+      border-radius: 12px;
+    }
+
+    .bot-reply-box {
+      background: var(--canvas);
+      border: 1.5px solid #333;
+      border-radius: 14px;
+      padding: 28px 32px;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      line-height: 1.6;
+      color: var(--body);
+    }
+
+    .trust-strip {
+      margin-top: 44px;
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+    }
+
+    .trust-chip {
+      padding: 18px 34px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid #353535;
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ================= SCENE 6: ETHICS ================= */
+    #s-ethics {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 140px;
+      text-align: center;
+    }
+
+    .ethics-rule {
+      width: 180px;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
+      margin-bottom: 48px;
+    }
+
+    .ethics-quote {
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 1460px;
+    }
+
+    /* ================= SCENE 7: END CARD ================= */
+    #s-end {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 120px;
+    }
+
+    .end-logo {
+      height: 176px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .end-links {
+      margin-top: 56px;
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .end-url {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+      padding: 20px 38px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+    }
+
+    .end-url.primary {
+      border-color: rgba(249, 115, 22, 0.65);
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    .end-credits {
+      margin-top: 60px;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--body);
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="lacak-buzzer-16x9" data-width="1920" data-height="1080" data-fps="30">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="29.38" data-track-index="8" data-volume="1"></audio>
+    <!-- Decorative layers FIRST in DOM -->
+    <div id="bg-glow"></div>
+    <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+
+    <!-- SCENE 1: HOOK (0.00 - 4.37s) -->
+    <section id="s-hook" class="scene" data-om-id="scene-hook">
+      <div class="hook-headline-wrap">
+        <div class="eyebrow">ANALISIS POLA PERILAKU AKUN X</div>
+        <h1 class="hook-headline" data-om-id="hook-title">Satu tweet terlihat biasa.</h1>
+      </div>
+
+      <div class="single-tweet" id="hero-tweet" data-om-id="hero-tweet">
+        <div class="tw-head">
+          <div class="tw-avatar">KK</div>
+          <div>
+            <div class="tw-name">Katalog Kilat</div>
+            <div class="tw-handle">@katalog_kilat99 · 08:00 WIB</div>
+          </div>
+        </div>
+        <div class="tw-body">
+          Cek penawaran hemat hari ini untuk kebutuhan harian. Klik tautan sebelum stok habis! <span class="tw-tag">#PromoHarian #DiskonCepat #InfoTerbaru</span>
+        </div>
+        <div class="tw-meta">
+          <span>1 tweet terakhir</span>
+          <span>Terlihat normal jika dibaca sendiri</span>
+        </div>
+      </div>
+
+      <div class="hook-burst-text grad-text" id="hook-burst" data-om-id="hook-burst">
+        Lihat 100 tweet sekaligus.
+      </div>
+    </section>
+
+    <!-- SCENE 2: RHYTHM SEISMOGRAPH (4.37 - 10.37s) -->
+    <section id="s-rhythm" class="scene" data-om-id="scene-rhythm">
+      <div class="rhythm-top">
+        <div>
+          <div class="eyebrow">SEISMOGRAF RITME &amp; SEMANTIK · 100 TWEET</div>
+          <h2 class="rhythm-title" data-om-id="rhythm-title">Polanya <span class="grad-text">muncul.</span></h2>
+        </div>
+        <div class="acct-pill" data-om-id="acct-high-pill">
+          <span class="acct-dot"></span>
+          <span>@katalog_kilat99</span>
+        </div>
+      </div>
+
+      <div class="rhythm-stats" id="rhythm-stats">
+        <div class="stat-tile">
+          <div class="stat-label">Kemiripan Semantik</div>
+          <div class="stat-val grad-text">84</div>
+          <div class="stat-sub">Pesan sangat berulang</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Kepadatan Tagar</div>
+          <div class="stat-val" style="color: var(--orange)">3.4<span style="font-size:24px;color:var(--muted)">/post</span></div>
+          <div class="stat-sub">Skor komponen: 85</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Intensitas Aktivitas</div>
+          <div class="stat-val">56<span style="font-size:24px;color:var(--muted)">/hari</span></div>
+          <div class="stat-sub">Skor komponen: 70</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Keteraturan Interval</div>
+          <div class="stat-val" style="color: var(--orange)">86</div>
+          <div class="stat-sub">Jeda waktu sangat seragam</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: OPEN FORMULA (10.37 - 14.37s) -->
+    <section id="s-formula" class="scene" data-om-id="scene-formula">
+      <div class="eyebrow">FORMULA TERBUKA · 7 PARAMETER DETERMINISTIK</div>
+      <h2 class="rhythm-title" style="font-size: 66px;" data-om-id="formula-title">
+        Rumus terbuka. <span class="grad-text">Tanpa kotak hitam.</span>
+      </h2>
+
+      <div class="formula-grid">
+        <div>
+          <div class="formula-list" data-om-id="formula-bars">
+            <div class="f-row">
+              <div class="f-name">Kemiripan Semantik</div>
+              <div class="f-track"><div class="f-fill" id="bar-0" style="background:var(--red);"></div></div>
+              <div class="f-weight">× 0.30</div>
+              <div class="f-val">84</div>
+            </div>
+            <div class="f-row">
+              <div class="f-name">Kepadatan Tagar</div>
+              <div class="f-track"><div class="f-fill" id="bar-1" style="background:var(--red);"></div></div>
+              <div class="f-weight">× 0.20</div>
+              <div class="f-val">85</div>
+            </div>
+            <div class="f-row">
+              <div class="f-name">Intensitas Aktivitas</div>
+              <div class="f-track"><div class="f-fill" id="bar-2" style="background:var(--orange);"></div></div>
+              <div class="f-weight">× 0.15</div>
+              <div class="f-val">70</div>
+            </div>
+            <div class="f-row">
+              <div class="f-name">Rasio Media &amp; URL</div>
+              <div class="f-track"><div class="f-fill" id="bar-3" style="background:var(--orange);"></div></div>
+              <div class="f-weight">× 0.10</div>
+              <div class="f-val">74</div>
+            </div>
+            <div class="f-row">
+              <div class="f-name">Perilaku Interaksi</div>
+              <div class="f-track"><div class="f-fill" id="bar-4" style="background:var(--yellow);"></div></div>
+              <div class="f-weight">× 0.10</div>
+              <div class="f-val">43</div>
+            </div>
+            <div class="f-row">
+              <div class="f-name">Risiko Profil</div>
+              <div class="f-track"><div class="f-fill" id="bar-5" style="background:var(--red);"></div></div>
+              <div class="f-weight">× 0.10</div>
+              <div class="f-val">100</div>
+            </div>
+            <div class="f-row">
+              <div class="f-name">Keteraturan Interval</div>
+              <div class="f-track"><div class="f-fill" id="bar-6" style="background:var(--red);"></div></div>
+              <div class="f-weight">× 0.05</div>
+              <div class="f-val">86</div>
+            </div>
+          </div>
+
+          <div class="formula-sum-strip" id="formula-sum-strip">
+            <span>25.2 + 17.0 + 10.5 + 7.4 + 4.3 + 10.0 + 4.3</span>
+            <span style="color:var(--orange);font-weight:700;">= 78.7 → 79</span>
+          </div>
+        </div>
+
+        <div class="score-panel" id="high-score-panel" data-om-id="high-score-panel">
+          <div>
+            <div class="eyebrow">INDIKATOR RISIKO AMPLIFIKASI</div>
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:700;margin-top:8px;color:var(--ink);">@katalog_kilat99</div>
+          </div>
+          <div>
+            <div class="score-big" id="score-high-num">0</div>
+            <div style="font-family:var(--font-mono);font-size:22px;color:var(--muted);margin-top:8px;">DARI 100</div>
+            <div class="score-band-pill">Tinggi</div>
+          </div>
+          <div class="score-meta-row">
+            <span>Confidence: Normal</span>
+            <span>100 tweet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: ANTI-FALSE-POSITIVE CONTRAST (14.37 - 20.37s) -->
+    <section id="s-contrast" class="scene" data-om-id="scene-contrast">
+      <div class="rhythm-top">
+        <div>
+          <div class="eyebrow">PEREDAM ANTI-FALSE-POSITIVE · 28 TWEET/HARI</div>
+          <h2 class="rhythm-title" style="font-size: 68px;" data-om-id="contrast-title">
+            Aktif &amp; beragam? <span style="color:var(--green);">Skor tetap rendah.</span>
+          </h2>
+        </div>
+        <div class="acct-pill" style="border-color:rgba(34,197,94,0.5);" data-om-id="acct-low-pill">
+          <span class="acct-dot" style="background:var(--green);"></span>
+          <span>@catatan_senja</span>
+        </div>
+      </div>
+
+      <div class="contrast-bottom">
+        <div class="reducer-card" id="reducer-card" data-om-id="reducer-card">
+          <div class="eyebrow">PEREDAM OTOMATIS AKTIF</div>
+          <div class="reducer-pill" id="red-1">
+            <div>
+              <div class="reducer-name">Keberagaman Topik Tinggi</div>
+              <div style="font-size:19px;color:var(--body);margin-top:4px;">Kopi, buku, hujan, kereta — kemiripan hanya 22</div>
+            </div>
+            <div class="reducer-factor">× 0.70</div>
+          </div>
+          <div class="reducer-pill" id="red-2">
+            <div>
+              <div class="reducer-name">Percakapan Alami</div>
+              <div style="font-size:19px;color:var(--body);margin-top:4px;">Jeda posting acak &amp; rasio mention/reply wajar</div>
+            </div>
+            <div class="reducer-factor">× 0.85</div>
+          </div>
+        </div>
+
+        <div class="low-score-card" id="low-score-card" data-om-id="low-score-card">
+          <div>
+            <div class="eyebrow" id="low-score-sub">SKOR DASAR 19.6 → 12</div>
+            <div class="low-score-num" id="score-low-num">20</div>
+            <div style="font-family:var(--font-mono);font-size:20px;color:var(--muted);margin-top:6px;">DARI 100 · 100 TWEET</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="display:inline-block;padding:12px 28px;border-radius:10px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.5);color:var(--green);font-size:34px;font-weight:800;">
+              Rendah
+            </div>
+            <div style="font-family:var(--font-mono);font-size:19px;color:var(--body);margin-top:16px;">Entropi: 0.88 (Alami)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: DUAL SURFACE & PRIVACY (20.37 - 24.37s) -->
+    <section id="s-surface" class="scene" data-om-id="scene-surface">
+      <div class="eyebrow">DUA CARA AKSES · SATU MESIN TERBUKA</div>
+      <h2 class="rhythm-title" style="font-size: 68px;" data-om-id="surface-title">
+        Cek lewat <span class="grad-text">Web</span> atau mention di <span class="grad-text">X.</span>
+      </h2>
+
+      <div class="surface-grid">
+        <div class="surface-card" id="surf-web" data-om-id="surf-web">
+          <div class="eyebrow">WEBSITE · LACAKBUZZER.WEB.ID</div>
+          <div class="search-mock">
+            <div class="search-box" id="search-typed">x.com/katalog_kilat99</div>
+            <div class="search-btn" id="search-btn">Analisis</div>
+          </div>
+          <div style="font-size:26px;color:var(--body);line-height:1.45;">
+            Tempel tautan profil X untuk melihat skor 0–100, rincian 7 metrik, dan ringkasan Bahasa Indonesia.
+          </div>
+        </div>
+
+        <div class="surface-card" id="surf-bot" data-om-id="surf-bot">
+          <div class="eyebrow">BOT X · @LACAKBUZZER</div>
+          <div class="bot-reply-box">
+            <div style="color:var(--ink);font-weight:700;">@lacakbuzzer @katalog_kilat99</div>
+            <div id="bot-reply-line" style="margin-top:14px;color:var(--orange);">→ Risiko: Tinggi | Skor: 79/100</div>
+            <div style="margin-top:6px;color:var(--muted);">Sinyal: Kemiripan pesan &amp; tagar padat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip" id="trust-strip">
+        <div class="trust-chip">MiniLM Lokal</div>
+        <div class="trust-chip">Tweet Mentah Tidak Disimpan</div>
+        <div class="trust-chip">Open-Source · Apache 2.0</div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: ETHICS (24.37 - 26.37s) -->
+    <section id="s-ethics" class="scene" data-om-id="scene-ethics">
+      <div class="ethics-rule" id="ethics-rule"></div>
+      <h2 class="ethics-quote" data-om-id="ethics-quote" data-var-text="caveatShort">
+        Indikator pola perilaku, bukan bukti koordinasi.
+      </h2>
+    </section>
+
+    <!-- SCENE 7: END CARD (26.37 - 29.37s) -->
+    <section id="s-end" class="scene" data-om-id="scene-end">
+      <img class="end-logo" id="end-logo" src="assets/img/lacak-buzzer-logo.webp" alt="Lacak Buzzer" data-om-id="end-logo" />
+      <div class="end-links" id="end-links">
+        <div class="end-url primary" data-om-id="end-web" data-var-text="siteUrl">lacakbuzzer.web.id</div>
+        <div class="end-url" data-om-id="end-repo" data-var-text="repoUrl">github.com/Yogs4R/lacak-buzzer</div>
+      </div>
+      <div class="end-credits" id="end-credits" data-om-id="end-credits" data-var-text="credits">
+        Ridwan, Dandy, Naufal, Falen
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="om-beats">{"version":1,"src":"assets/music/forward-motion.mp3","name":"forward-motion","start":0,"bpm":120,"confidence":0.574,"usable":true,"looped":false,"arranged":true,"arrange":{"score":2.942,"pickup":0,"steps":[[0,0],[2.37,1],[4.37,2],[6.37,3],[8.37,4],[9.87,59],[10.37,60],[12.37,61],[14.37,62],[16.37,94],[18.37,95],[20.37,96],[22.37,97],[24.37,98],[26.37,99],[28.37,100]],"joins":[[9.87,4,60,0.965],[16.37,62,94,0.696]],"ending":{"kind":"natural","type":"fade","bar":94,"bars":7,"chord":"G#m","tonic":false,"landing":28.37,"finalChord":26.37,"finalChordName":"G#m","accentBar":100,"musicEnds":30.194,"slack":-0.814,"fromFilm":16.37,"decaySec":7.824}},"duration":29.38,"beats":[0.37,0.87,1.37,1.87,2.37,2.87,3.37,3.87,4.37,4.87,5.37,5.87,6.37,6.87,7.37,7.87,8.37,8.87,9.37,9.87,10.37,10.87,11.37,11.87,12.37,12.87,13.37,13.87,14.37,14.87,15.37,15.87,16.37,16.87,17.37,17.87,18.37,18.87,19.37,19.87,20.37,20.87,21.37,21.87,22.37,22.87,23.37,23.87,24.37,24.87,25.37,25.87,26.37,26.87,27.37,27.87,28.37,28.87,29.37,29.87],"downbeats":[0.37,2.37,4.37,6.37,8.37,10.37,12.37,14.37,16.37,18.37,20.37,22.37,24.37,26.37,28.37],"sections":[{"start":0,"end":2.37,"energy":0.213},{"start":2.37,"end":6.37,"energy":0.549},{"start":6.37,"end":9.87,"energy":0.873},{"start":9.87,"end":16.37,"energy":0.862},{"start":16.37,"end":20.37,"energy":0.532},{"start":20.37,"end":24.37,"energy":0.305},{"start":24.37,"end":28.37,"energy":0.193},{"start":28.37,"end":30.194,"energy":0.375}],"drops":[{"t":4.37,"score":0.286}]}</script>
+<script src="vendor/gsap.min.js"></script>
+  <script src="vendor/om.js"></script>
+  <script>
+    const V = OM.vars();
+    const DURATION = 29.37;
+
+    // Music declaration (120 BPM, lift at 4.37s, bar-locked landing at 26.37s!)
+    OM.music({
+      src: 'assets/music/forward-motion.mp3',
+      burst: 'rhythm',
+      peak: 'contrast',
+      landing: 'end',
+      sfx: -7
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines = window.__timelines || {};
+    window.__timelines['lacak-buzzer-16x9'] = tl;
+
+    // Tight, bar-locked 29.37s structure (every single scene on exact 120 BPM bar lines!)
+    const T_HOOK     = 0.00;
+    const T_ZOOM     = 1.37;  // beat 2 — rapid hook burst inside 1.5s!
+    const T_RHYTHM   = 4.37;  // bar 2 lift (+0.60 energy!)
+    const T_FORMULA  = 10.37; // bar 5 hard cut (tight 4.0s!)
+    const T_CONTRAST = 14.37; // bar 7 hard cut (6.0s organic contrast!)
+    const T_SURFACE  = 20.37; // bar 10 hard cut (4.0s dual surface!)
+    const T_ETHICS   = 24.37; // bar 12 hard cut (2.0s breath!)
+    const T_END      = 26.37; // bar 13 EXACT BAR LINE landing!
+
+    tl.addLabel('scene:hook', T_HOOK)
+      .addLabel('scene:rhythm', T_RHYTHM)
+      .addLabel('scene:formula', T_FORMULA)
+      .addLabel('scene:contrast', T_CONTRAST)
+      .addLabel('scene:surface', T_SURFACE)
+      .addLabel('scene:ethics', T_ETHICS)
+      .addLabel('scene:end', T_END);
+
+    // ================= SOUND EFFECTS =================
+    OM.sfx('tick', 0.37, { gain: 0.72 });
+    OM.sfx('whoosh', T_ZOOM, { gain: 0.85 });
+
+    // Rhythm scene: METRONOMIC regular clockwork ticks (exact 0.50s intervals!)
+    OM.sfx('impact', T_RHYTHM, { gain: 0.85 });
+    for (let i = 0; i < 10; i++) {
+      const tTick = T_RHYTHM + 0.50 + i * 0.50;
+      OM.sfx('tick', tTick, { gain: 0.72, pan: -0.6 + (i / 9) * 1.2, note: 1 });
+    }
+
+    // Formula scene: crisp cut hit + landing thud
+    OM.sfx('hit', T_FORMULA, { gain: 0.75 });
+    OM.sfx('thud', T_FORMULA + 2.20, { gain: 0.82 });
+
+    // Contrast scene: ORGANIC irregular human ticks (high entropy!) + green reducer chimes
+    OM.sfx('whoosh', T_CONTRAST, { gain: 0.8 });
+    const organicTicks = [14.92, 15.64, 15.98, 16.89, 17.37, 18.14];
+    organicTicks.forEach((t, idx) => {
+      OM.sfx('pop', t, { gain: 0.62, pan: -0.5 + (idx / 5) * 1.0, note: (idx % 4) + 2 });
+    });
+    OM.sfx('ding', T_CONTRAST + 2.65, { gain: 0.72, note: 5 });
+    OM.sfx('ding', T_CONTRAST + 3.65, { gain: 0.78, note: 7 });
+
+    // Surface, Ethics, End
+    OM.sfx('hit', T_SURFACE, { gain: 0.72 });
+    OM.sfx('click', T_SURFACE + 1.45, { gain: 0.68 });
+    OM.sfx('subdrop', T_ETHICS, { gain: 0.72 });
+    OM.sfx('chime', T_END, { gain: 0.85 });
+
+    // ================= INITIAL HIDDEN STATES (deterministic seek!) =================
+    tl.set(['#s-rhythm', '#s-formula', '#s-contrast', '#s-surface', '#s-ethics', '#s-end'], { opacity: 0 }, 0);
+    tl.set(['#reducer-card', '#red-1', '#red-2', '#low-score-card'], { opacity: 0 }, 0);
+
+    // ================= SCENE 1: HOOK (0.00 - 4.37s) =================
+    tl.fromTo('#hero-tweet',
+      { scale: 1.0, y: 0 },
+      { scale: 1.07, y: -10, duration: 1.32, ease: 'power1.inOut' },
+      0
+    );
+    tl.fromTo('#hero-tweet',
+      { scale: 1.07, y: -10, opacity: 1 },
+      { scale: 0.28, y: -18, opacity: 0.92, duration: 1.05, ease: 'expo.inOut', immediateRender: false },
+      T_ZOOM
+    );
+    tl.fromTo('#hook-burst',
+      { opacity: 0, y: 36, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1.0, duration: 0.60, ease: 'power3.out', immediateRender: false },
+      T_ZOOM + 0.45
+    );
+    tl.set('#s-hook', { opacity: 0 }, T_RHYTHM);
+
+    // ================= SCENE 2: RHYTHM SEISMOGRAPH (4.37 - 10.37s) =================
+    tl.set('#s-rhythm', { opacity: 1 }, T_RHYTHM);
+    tl.fromTo('#s-rhythm .rhythm-top',
+      { y: -28, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.40, ease: 'power3.out', immediateRender: false },
+      T_RHYTHM
+    );
+    tl.fromTo('#rhythm-stats .stat-tile',
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, stagger: 0.10, ease: 'power3.out', immediateRender: false },
+      T_RHYTHM + 0.55
+    );
+    tl.set('#s-rhythm', { opacity: 0 }, T_FORMULA);
+
+    // ================= SCENE 3: OPEN FORMULA (10.37 - 14.37s — tight 4.0s!) =================
+    tl.set('#s-formula', { opacity: 1 }, T_FORMULA);
+    const barValues = [0.84, 0.85, 0.70, 0.74, 0.43, 1.00, 0.86];
+    barValues.forEach((v, i) => {
+      tl.fromTo(`#bar-${i}`,
+        { scaleX: 0 },
+        { scaleX: v, duration: 0.68, ease: 'power3.out', immediateRender: false },
+        T_FORMULA + 0.12 + i * 0.12
+      );
+    });
+    tl.fromTo('#formula-sum-strip',
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false },
+      T_FORMULA + 1.35
+    );
+    tl.fromTo('#high-score-panel',
+      { y: 36, opacity: 0, scale: 0.94 },
+      { y: 0, opacity: 1, scale: 1.0, duration: 0.50, ease: 'power3.out', immediateRender: false },
+      T_FORMULA + 0.45
+    );
+    tl.fromTo('#high-score-panel',
+      { scale: 1.0 },
+      { scale: 1.028, duration: 1.80, ease: 'sine.inOut', immediateRender: false },
+      T_FORMULA + 2.15
+    );
+    const highCounter = { val: 0 };
+    tl.fromTo(highCounter,
+      { val: 0 },
+      {
+        val: 79,
+        duration: 1.75,
+        ease: 'power2.out',
+        immediateRender: false,
+        onUpdate: () => {
+          document.getElementById('score-high-num').textContent = String(Math.round(highCounter.val));
+        }
+      },
+      T_FORMULA + 0.55
+    );
+    tl.set('#s-formula', { opacity: 0 }, T_CONTRAST);
+
+    // ================= SCENE 4: ANTI-FALSE-POSITIVE CONTRAST (14.37 - 20.37s) =================
+    tl.set('#s-contrast', { opacity: 1 }, T_CONTRAST);
+    tl.fromTo('#s-contrast .rhythm-top',
+      { y: -26, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.40, ease: 'power3.out', immediateRender: false },
+      T_CONTRAST
+    );
+    tl.fromTo('#low-score-card',
+      { y: 36, opacity: 0, scale: 0.94 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out', immediateRender: false },
+      T_CONTRAST + 1.90
+    );
+    tl.fromTo('#reducer-card',
+      { y: 36, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false },
+      T_CONTRAST + 2.00
+    );
+    tl.fromTo('#red-1',
+      { x: -28, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.40, ease: 'power3.out', immediateRender: false },
+      T_CONTRAST + 2.55
+    );
+    const lowCounter = { val: 20 };
+    tl.fromTo(lowCounter,
+      { val: 20 },
+      {
+        val: 14,
+        duration: 0.55,
+        ease: 'power2.out',
+        immediateRender: false,
+        onUpdate: () => {
+          document.getElementById('score-low-num').textContent = String(Math.round(lowCounter.val));
+        }
+      },
+      T_CONTRAST + 2.65
+    );
+    tl.fromTo('#red-2',
+      { x: -28, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.40, ease: 'power3.out', immediateRender: false },
+      T_CONTRAST + 3.55
+    );
+    tl.fromTo(lowCounter,
+      { val: 14 },
+      {
+        val: 12,
+        duration: 0.55,
+        ease: 'power2.out',
+        immediateRender: false,
+        onUpdate: () => {
+          document.getElementById('score-low-num').textContent = String(Math.round(lowCounter.val));
+        }
+      },
+      T_CONTRAST + 3.65
+    );
+    tl.set('#s-contrast', { opacity: 0 }, T_SURFACE);
+
+    // ================= SCENE 5: DUAL SURFACE (20.37 - 24.37s) =================
+    tl.set('#s-surface', { opacity: 1 }, T_SURFACE);
+    tl.fromTo('#surf-web', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, T_SURFACE + 0.05);
+    tl.fromTo('#surf-bot', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, T_SURFACE + 0.25);
+    // Live typing effect in the Web search bar!
+    const fullUrl = 'x.com/katalog_kilat99';
+    const typeObj = { len: 6 };
+    tl.fromTo(typeObj,
+      { len: 6 },
+      {
+        len: fullUrl.length,
+        duration: 1.15,
+        ease: 'none',
+        immediateRender: false,
+        onUpdate: () => {
+          const n = Math.round(typeObj.len);
+          const cursor = n < fullUrl.length ? '|' : '';
+          document.getElementById('search-typed').textContent = fullUrl.slice(0, n) + cursor;
+        }
+      },
+      T_SURFACE + 0.30
+    );
+    tl.fromTo('#search-btn',
+      { scale: 1 },
+      { scale: 0.94, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.inOut', immediateRender: false },
+      T_SURFACE + 1.45
+    );
+    tl.fromTo('#bot-reply-line',
+      { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out', immediateRender: false },
+      T_SURFACE + 1.65
+    );
+    tl.fromTo('#trust-strip .trust-chip',
+      { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.42, stagger: 0.12, ease: 'power3.out', immediateRender: false },
+      T_SURFACE + 2.05
+    );
+    tl.set('#s-surface', { opacity: 0 }, T_ETHICS);
+
+    // ================= SCENE 6: ETHICS (24.37 - 26.37s) =================
+    tl.set('#s-ethics', { opacity: 1 }, T_ETHICS);
+    tl.fromTo('#ethics-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, T_ETHICS);
+    tl.fromTo('#s-ethics .ethics-quote',
+      { y: 24, opacity: 0, scale: 0.96 },
+      { y: 0, opacity: 1, scale: 1.02, duration: 1.90, ease: 'power2.out', immediateRender: false },
+      T_ETHICS + 0.04
+    );
+    tl.set('#s-ethics', { opacity: 0 }, T_END);
+
+    // ================= SCENE 7: END CARD (26.37 - 29.37s) =================
+    tl.set('#s-end', { opacity: 1 }, T_END);
+    tl.fromTo('#end-logo',
+      { scale: 0.88, opacity: 0 },
+      { scale: 1.0, opacity: 1, duration: 0.55, ease: 'power3.out', immediateRender: false },
+      T_END
+    );
+    tl.fromTo('#end-links',
+      { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.50, ease: 'power3.out', immediateRender: false },
+      T_END + 0.25
+    );
+    tl.fromTo('#end-credits',
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', immediateRender: false },
+      T_END + 0.50
+    );
+    tl.to({}, { duration: 0.01 }, DURATION);
+
+    // ================= CANVAS ENGINE (Pure function of time t) =================
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    const rand = OM.random(4242);
+
+    // Pre-generate 96 surrounding tweets for Hook zoom-out
+    const fieldTweets = [];
+    const highlightIndices = [];
+    for (let i = 0; i < 96; i++) {
+      const col = i % 12;
+      const row = Math.floor(i / 12);
+      const x = 130 + col * 148 + (rand() - 0.5) * 16;
+      const y = 250 + row * 74 + (rand() - 0.5) * 10;
+      const isHighlight = (i % 3 === 0);
+      if (isHighlight) highlightIndices.push(i);
+      fieldTweets.push({ x, y, w: 124, h: 48, isHighlight, delay: rand() * 0.35 });
+    }
+
+    // Pre-generate organic timestamps for @catatan_senja (high entropy)
+    const organicPositions = [];
+    const rng2 = OM.random(9001);
+    for (let i = 0; i < 38; i++) {
+      const u = rng2();
+      const h = 40 + rng2() * 104;
+      const topicIdx = Math.floor(rng2() * 5);
+      organicPositions.push({ u, h, topicIdx });
+    }
+    organicPositions.sort((a, b) => a.u - b.u);
+
+    const topicColors = ['#22c55e', '#38bdf8', '#a78bfa', '#facc15', '#f472b6'];
+
+    function easeOutCubic(x) {
+      const c = Math.max(0, Math.min(1, x));
+      return 1 - Math.pow(1 - c, 3);
+    }
+
+    function drawCanvas(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // Subtle architectural grid lines with kinetic drift
+      const driftX = (t * 18) % 120;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.036)';
+      ctx.lineWidth = 1;
+      for (let gx = -120 + driftX; gx < 1920; gx += 120) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 1080); ctx.stroke();
+      }
+      for (let gy = 96; gy < 1080; gy += 120) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1920, gy); ctx.stroke();
+      }
+
+      // 0. HOOK LIVE SCANLINE & WAVEFORM TICKER (0.00 - 4.37s)
+      if (t >= 0 && t < T_RHYTHM) {
+        const scanY = 210 + ((t * 340) % 680);
+        const sg = ctx.createLinearGradient(0, scanY - 45, 0, scanY + 45);
+        sg.addColorStop(0, 'rgba(249, 115, 22, 0)');
+        sg.addColorStop(0.5, 'rgba(249, 115, 22, 0.16)');
+        sg.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, scanY - 45, 1920, 90);
+
+        // Live bottom pulse ticker
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.28)';
+        for (let i = 0; i < 48; i++) {
+          const tx = 140 + i * 34;
+          const wave = Math.sin(t * 7.5 - i * 0.45) * 0.5 + 0.5;
+          const th = 6 + wave * 22;
+          ctx.fillRect(tx, 1036 - th, 4, th);
+        }
+      }
+
+      // 1. HOOK ZOOM-OUT + SEMANTIC LINKS IGNITING (1.37 - 4.37s)
+      if (t >= T_ZOOM - 0.05 && t < T_RHYTHM) {
+        const p = easeOutCubic((t - T_ZOOM) / 0.95);
+        const linkProg = Math.max(0, Math.min(1, (t - 2.35) / 1.85));
+
+        // Draw connecting amber lines between repeated tweets from 2.35s -> 4.37s (zero dead air!)
+        if (linkProg > 0) {
+          ctx.strokeStyle = `rgba(249, 115, 22, ${0.42 * linkProg})`;
+          ctx.lineWidth = 2;
+          const maxLinks = Math.floor(linkProg * 18);
+          for (let k = 0; k < maxLinks; k++) {
+            const a = fieldTweets[highlightIndices[k % highlightIndices.length]];
+            const b = fieldTweets[highlightIndices[(k + 5) % highlightIndices.length]];
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        fieldTweets.forEach((ft) => {
+          const lp = easeOutCubic((p - ft.delay * 0.35) / 0.65);
+          if (lp <= 0) return;
+          const cx = 960 + (ft.x - 960) * lp;
+          const cy = 540 + (ft.y - 540) * lp;
+          const glowBoost = ft.isHighlight ? (0.55 + 0.35 * linkProg) : 0.25;
+          ctx.globalAlpha = lp * glowBoost;
+          ctx.fillStyle = ft.isHighlight ? '#24140d' : '#141414';
+          ctx.strokeStyle = ft.isHighlight ? 'rgba(249, 115, 22, 0.8)' : '#2c2c2c';
+          ctx.lineWidth = ft.isHighlight ? 2 : 1.5;
+          ctx.beginPath();
+          ctx.roundRect(cx - ft.w / 2, cy - ft.h / 2, ft.w, ft.h, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = ft.isHighlight ? 'rgba(249, 115, 22, 0.85)' : 'rgba(200, 200, 200, 0.38)';
+          ctx.fillRect(cx - ft.w / 2 + 12, cy - 10, ft.w * 0.62, 5);
+          ctx.fillRect(cx - ft.w / 2 + 12, cy + 4, ft.w * 0.42, 4);
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      // 2. SCENE 2: METRONOMIC CHRONO-RIBBON + SEMANTIC RESONANCE ARCS (4.37 - 10.37s)
+      if (t >= T_RHYTHM && t < T_FORMULA) {
+        const local = t - T_RHYTHM;
+        const left = 112;
+        const right = 1808;
+        const baseY = 665;
+        const span = right - left;
+
+        const playheadU = Math.min(1, local / 5.6);
+        const playheadX = left + playheadU * span;
+        const pg = ctx.createLinearGradient(playheadX - 80, 0, playheadX + 6, 0);
+        pg.addColorStop(0, 'rgba(249, 115, 22, 0)');
+        pg.addColorStop(1, 'rgba(249, 115, 22, 0.24)');
+        ctx.fillStyle = pg;
+        ctx.fillRect(playheadX - 80, 250, 86, baseY - 250);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(playheadX, 250, 2.5, baseY - 250);
+
+        ctx.strokeStyle = '#383838';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(left, baseY); ctx.lineTo(right, baseY); ctx.stroke();
+
+        ctx.font = '600 18px "JetBrains Mono", monospace';
+        const hours = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'];
+        hours.forEach((hr, idx) => {
+          const hx = left + (idx / 6) * span;
+          ctx.fillStyle = '#8a8a8a';
+          ctx.fillText(hr, hx - 26, baseY + 34);
+          ctx.fillStyle = '#444';
+          ctx.fillRect(hx - 1, baseY - 6, 2, 12);
+        });
+
+        const totalBars = 24;
+        const barCoords = [];
+        for (let i = 0; i < totalBars; i++) {
+          const bx = left + 28 + (i / (totalBars - 1)) * (span - 56);
+          const triggerT = (i / totalBars) * 4.8;
+          const appear = easeOutCubic((local - triggerT) / 0.20);
+          if (appear <= 0) continue;
+
+          const beatPhase = (local % 0.50) / 0.50;
+          const beatBoost = Math.exp(-beatPhase * 6) * 16;
+          const bh = (138 + (i % 2) * 14 + beatBoost) * appear;
+
+          const grad = ctx.createLinearGradient(bx, baseY - bh, bx, baseY);
+          grad.addColorStop(0, '#fb923c');
+          grad.addColorStop(0.45, '#f97316');
+          grad.addColorStop(1, '#e03a1e');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(bx - 11, baseY - bh, 22, bh, 6);
+          ctx.fill();
+
+          barCoords.push({ x: bx, y: baseY - bh });
+        }
+
+        const pairs = [
+          [0, 4], [2, 7], [4, 10], [6, 13], [8, 15], [10, 18], [12, 20], [14, 22], [1, 9], [5, 17], [11, 23]
+        ];
+        pairs.forEach(([a, b], idx) => {
+          if (!barCoords[a] || !barCoords[b]) return;
+          const p1 = barCoords[a];
+          const p2 = barCoords[b];
+          const midX = (p1.x + p2.x) / 2;
+          const dist = Math.abs(p2.x - p1.x);
+          const peakY = Math.max(275, p1.y - Math.min(235, dist * 0.36));
+
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.52)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.quadraticCurveTo(midX, peakY, p2.x, p2.y);
+          ctx.stroke();
+
+          const u = ((local * 0.85) + idx * 0.17) % 1;
+          const inv = 1 - u;
+          const qx = inv * inv * p1.x + 2 * inv * u * midX + u * u * p2.x;
+          const qy = inv * inv * p1.y + 2 * inv * u * peakY + u * u * p2.y;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(qx, qy, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (local > 1.5) {
+          const ba = easeOutCubic((local - 1.5) / 0.45);
+          ctx.globalAlpha = ba;
+          ctx.fillStyle = 'rgba(20, 20, 20, 0.92)';
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(620, 250, 680, 52, 26);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '700 21px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#fb923c';
+          ctx.textAlign = 'center';
+          ctx.fillText('JEDA TERATUR · "Cek penawaran..." (cos = 0.84)', 960, 283);
+          ctx.textAlign = 'left';
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // 3. SCENE 4: ORGANIC HUMAN RHYTHM (@catatan_senja, 14.37 - 20.37s)
+      if (t >= T_CONTRAST && t < T_SURFACE) {
+        const local = t - T_CONTRAST;
+        const left = 112;
+        const right = 1808;
+        const baseY = 530;
+        const span = right - left;
+
+        const playheadU = Math.min(1, local / 5.4);
+        const playheadX = left + playheadU * span;
+        const pg = ctx.createLinearGradient(playheadX - 70, 0, playheadX + 6, 0);
+        pg.addColorStop(0, 'rgba(34, 197, 94, 0)');
+        pg.addColorStop(1, 'rgba(34, 197, 94, 0.20)');
+        ctx.fillStyle = pg;
+        ctx.fillRect(playheadX - 70, 280, 76, baseY - 280);
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(playheadX, 280, 2.5, baseY - 280);
+
+        ctx.strokeStyle = '#383838';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(left, baseY); ctx.lineTo(right, baseY); ctx.stroke();
+
+        organicPositions.forEach((op) => {
+          const bx = left + 20 + op.u * (span - 40);
+          const appear = easeOutCubic((playheadX - bx + 40) / 110);
+          if (appear <= 0) return;
+          const breathe = Math.sin(local * 3.5 + op.u * 12) * 6;
+          const bh = (op.h + breathe) * appear;
+          ctx.fillStyle = topicColors[op.topicIdx];
+          ctx.beginPath();
+          ctx.roundRect(bx - 8, baseY - bh, 16, bh, 6);
+          ctx.fill();
+        });
+
+        const topics = ['Kopi Pagi', 'Ulasan Buku', 'Hujan Sore', 'Kereta Komuter', 'Foto Langit'];
+        ctx.font = '600 20px "JetBrains Mono", monospace';
+        let lx = 112;
+        topics.forEach((label, i) => {
+          ctx.fillStyle = topicColors[i];
+          ctx.beginPath(); ctx.arc(lx + 8, baseY + 42, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#d4d4d4';
+          ctx.fillText(label, lx + 26, baseY + 49);
+          lx += 248;
+        });
+      }
+    }
+
+    OM.clock(tl, drawCanvas, DURATION);
+  </script>
+</body>
+</html>

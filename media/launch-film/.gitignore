@@ -1,0 +1,9 @@
+# Generated caches, temporary renders, frames, and intermediate audio
+.om/
+out/
+node_modules/
+**/assets/sound.wav
+**/assets/music.beats.json
+**/*.png
+!**/*icon.png
+**/*.jpg
